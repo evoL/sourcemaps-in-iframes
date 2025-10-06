@@ -1,0 +1,17 @@
+http://localhost:8080 {
+  uri replace /src/ /rogue_src/
+
+  @paths path / /rogue_src/* /dist/*
+  file_server @paths {
+    index outer.html
+    hide src/
+  }
+}
+
+http://localhost:8081 {
+  @paths path / /src/* /dist/*
+  file_server @paths {
+    index inner.html
+    hide rogue_src/
+  }
+}
