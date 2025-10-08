@@ -1,13 +1,23 @@
 http://localhost:8080 {
-	@paths path /
-	file_server @paths {
-		index outer.html
+	@paths path / /outer.html
+
+	route {
+		file_server @paths {
+			index outer.html
+			pass_thru
+		}	
+		respond 404
 	}
 }
 
 http://localhost:8081 {
-	@paths path / /src/* /dist/*
-	file_server @paths {
-		index inner.html
+	@paths path / /inner.html /src/* /dist/*
+	
+	route {
+		file_server @paths {
+			index inner.html
+			pass_thru
+		}	
+		respond 404
 	}
 }
