@@ -1,4 +1,5 @@
 http://localhost:8080 {
+	# Only serve outer.html on port 8080. Fail other requests with HTTP 404.
 	@paths path / /outer.html
 
 	route {
@@ -11,6 +12,8 @@ http://localhost:8080 {
 }
 
 http://localhost:8081 {
+	# Serve inner.html, as well as everything under src/ and dist/ on port 8081.
+	# Fail other requests with HTTP 404.
 	@paths path / /inner.html /src/* /dist/*
 	
 	route {
